@@ -6,9 +6,7 @@
 
 // Game
 
-GLFWwindow* g_window = nullptr;
-ID2D1Factory* g_factory = nullptr;
-ID2D1HwndRenderTarget* g_renderTarget = nullptr;
+std::vector<GLFWwindow*> g_windows;
 
 bool g_gameRunning = false;
 

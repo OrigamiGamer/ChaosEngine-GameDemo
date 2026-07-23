@@ -33,8 +33,8 @@ link_directories(${LINK_LIST})
 link_libraries("libChaosEngine.lib" "glfw3.lib" "D2D1.lib" "OpenAL32.lib" "sndfile.lib")
 
 file(COPY
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/OpenAL32.dll"
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/sndfile.dll"
+    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/DLL/OpenAL32.dll"
+    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/DLL/sndfile.dll"
     "./resources"
     DESTINATION "."
 )
