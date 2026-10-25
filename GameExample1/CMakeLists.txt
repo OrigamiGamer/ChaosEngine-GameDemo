@@ -6,43 +6,43 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED true)
 
 
+# please change it into the path to the headers of your ChaosEngine.
+set(CHAOS_ENGINE_ROOT "D:/Dev/Src/ChaosProjects/ChaosEngineCPP")
+# platform: Win32 | Win64
+set(PLATFORM "Win64")
 
 # includes
-
-# Please locate this path according to the engine folder storaged on your PC.
-set(CHAOS_ENGINE_ROOT "F:/Dev/Src/ChaosProjects/ChaosEngineCPP")
-
 set(INCLUDE_LIST
-    .
-    ${CHAOS_ENGINE_ROOT}
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine"
+    ${CHAOS_ENGINE_ROOT}/ChaosEngine
+    Game
 )
 include_directories(${INCLUDE_LIST})
 
 
-
 # libraries
-
 set(LINK_LIST
-    .
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine/ExternalLibrary"
-    "${CHAOS_ENGINE_ROOT}/out/build/GCC"
+    ${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/Lib/${PLATFORM}
+    ${CHAOS_ENGINE_ROOT}/build/gcc-debug
 )
 link_directories(${LINK_LIST})
 
-link_libraries("libChaosEngine.lib" "glfw3.lib" "D2D1.lib" "OpenAL32.lib" "sndfile.lib")
+link_libraries(
+    "libChaosEngine.a"
+    "glfw3.lib"
+    "D2D1.lib"
+    "OpenAL32.lib"
+    "sndfile.lib"
+)
 
 file(COPY
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/DLL/OpenAL32.dll"
-    "${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/DLL/sndfile.dll"
-    "./resources"
-    DESTINATION "."
+    # ${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/Bin/${PLATFORM}/OpenAL32.dll
+    ${CHAOS_ENGINE_ROOT}/ChaosEngine/Dependences/Bin/${PLATFORM}/sndfile.dll
+    ./resources
+    DESTINATION
+    .
 )
 
 
-
 # targets
-
-
-add_executable(debug "Game/Game.cpp")
+add_executable(debug "Game/Source/Main.cpp")
 set_target_properties(debug PROPERTIES OUTPUT_NAME "game_debug" SUFFIX ".exe")

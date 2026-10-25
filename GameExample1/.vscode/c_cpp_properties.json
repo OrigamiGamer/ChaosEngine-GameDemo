@@ -3,9 +3,9 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/**",
-                "F:/Dev/Src/ChaosProjects/ChaosEngineCPP",
-                "F:/Dev/Src/ChaosProjects/ChaosEngineCPP/ChaosEngine"
+                "${workspaceFolder}/Game",
+                "D:/Dev/Src/ChaosProjects/ChaosEngineCPP",
+                "D:/Dev/Src/ChaosProjects/ChaosEngineCPP/ChaosEngine"
             ],
             "defines": [
                 "_DEBUG",

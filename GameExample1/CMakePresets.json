@@ -1,0 +1,18 @@
+{
+    "version": 8,
+    "configurePresets": [
+        {
+            "name": "gcc-debuig",
+            "displayName": "GCC 15.1.0 x86_64-w64-mingw32",
+            "description": "正在使用编译器: C = D:\\Dev\\Env\\mingw64\\bin\\gcc.exe, CXX = D:\\Dev\\Env\\mingw64\\bin\\g++.exe",
+            "generator": "MinGW Makefiles",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
+                "CMAKE_C_COMPILER": "D:/Dev/Env/mingw64/bin/gcc.exe",
+                "CMAKE_CXX_COMPILER": "D:/Dev/Env/mingw64/bin/g++.exe",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ]
+}
